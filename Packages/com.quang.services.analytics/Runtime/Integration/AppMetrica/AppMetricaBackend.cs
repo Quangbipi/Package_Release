@@ -16,6 +16,8 @@ namespace Quang.Analytics.Backends
         /// <inheritdoc/>
         public string Id => AnalyticsBackendIds.AppMetrica;
 
+        // Nothing references this assembly, so IL2CPP stripping would drop it without these roots.
+        [UnityEngine.Scripting.Preserve]
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterAssembliesLoaded)]
         static void Register() => AnalyticsBackends.Register(new AppMetricaBackend());
 

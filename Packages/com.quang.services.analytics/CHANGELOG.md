@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.5.2] - 2026-12-17
+### Fixed
+- IL2CPP managed stripping removed the define-gated integration assemblies (`Quang.Analytics.Integration.*`) from player builds because nothing references them, so no backend registered and every game event was silently dropped. Each integration assembly now has `[assembly: AlwaysLinkAssembly]` and its `Register` method is `[Preserve]`d.
+
 ## [0.5.1] - 2026-10-01
 ### Added
 - Optional `ITrackingNamingProfile` for game-owned wire event names, B-mode templates, and parameter keys. Set it through `AnalyticsTracking`, `TrackingPipeline`, or `EventEmitter`; canonical facts and persisted state are unchanged.
