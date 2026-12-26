@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.11.0] - 2026-12-26
+### Added
+- `UIShopPackView` + `ShopPackViewData`: shop card widget (title, icon, reward `UIItem` cells, price button, badge, owned state, `BuyClicked`). Knows nothing about purchasing.
+
 ## [0.10.0] - 2026-11-12
 - Requires com.quang.utilities 0.3.0; `Quang.UI` references `Quang.Utilities`.
 - **Behaviour change (Editor only):** `SafeAreaFitter.ComputeAnchors` uses `SafeAreaMath.Normalize`; a safe area larger than the screen (Editor Game view reporting the simulated device for a smaller view) now gives full-screen anchors instead of clamped, wrong insets. Device results are unchanged.

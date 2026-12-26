@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.29.0] - 2026-12-26
+### Added
+- `IPurchasePriceProvider`: localized store price by `PurchaseProductId`, with `PricesChanged`.
+- `Locator.Purchasing` (`IPurchaseIntegrityService`), `Locator.PurchasePrices` (`IPurchasePriceProvider`) and `Locator.PurchasingChanged`.
+
 ## [0.28.0] - 2026-12-26
 ### Added
 - `LoadingScreen`: loading bar with optional percent label for the LoadStart scene. `Duration` (default 5 s) is the minimum time the screen stays up. Create one from `GameObject > UI > Quang Loading Screen`.

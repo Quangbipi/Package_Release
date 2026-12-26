@@ -17,6 +17,7 @@ namespace Quang.IAP
         private readonly PurchaseProcessingLock processingLock = new PurchaseProcessingLock();
         private readonly SemaphoreSlim interactiveRequestGate = new SemaphoreSlim(1, 1);
         private readonly CancellationTokenSource serviceLifetime = new CancellationTokenSource();
+        private readonly string storeName;
 
         public PurchaseIntegrityService(
             IPurchaseCatalogProvider catalog,
@@ -25,7 +26,25 @@ namespace Quang.IAP
             IPurchaseLedger ledger,
             IPurchaseGrantHandler grantHandler,
             IPurchaseDiagnostics diagnostics)
+            : this(catalog, store, validator, ledger, grantHandler, diagnostics, null)
         {
+        }
+
+        /// <param name="storeName">
+        /// The store the adapter talks to (<see cref="PurchaseStoreNames"/>). Purchases then use that store's product id.
+        /// Null keeps the legacy choice (first non-empty of Google Play, App Store, Editor id), which is wrong on iOS
+        /// when a Google Play id is also set.
+        /// </param>
+        public PurchaseIntegrityService(
+            IPurchaseCatalogProvider catalog,
+            IPurchaseStoreAdapter store,
+            IPurchaseValidator validator,
+            IPurchaseLedger ledger,
+            IPurchaseGrantHandler grantHandler,
+            IPurchaseDiagnostics diagnostics,
+            string storeName)
+        {
+            this.storeName = storeName;
             this.catalog = catalog ?? throw new ArgumentNullException(nameof(catalog));
             this.store = store ?? throw new ArgumentNullException(nameof(store));
             this.validator = validator ?? throw new ArgumentNullException(nameof(validator));
@@ -60,7 +79,7 @@ namespace Quang.IAP
             await interactiveRequestGate.WaitAsync(token).ConfigureAwait(false);
             try
             {
-                string storeProductId = StoreProductIdFor(entry);
+                string storeProductId = PurchaseCatalog.StoreIdFor(entry, storeName);
                 if (string.IsNullOrEmpty(storeProductId))
                     return new PurchaseRequestResult(PurchaseRequestStatus.Rejected, PurchaseIntegrityCodes.StoreProductNotFound);
 
@@ -286,15 +305,6 @@ namespace Quang.IAP
                 record.source,
                 record.state.ToString(),
                 record.errorCode);
-        }
-
-        private static string StoreProductIdFor(PurchaseCatalogEntry entry)
-        {
-            if (!string.IsNullOrEmpty(entry.GooglePlayId))
-                return entry.GooglePlayId;
-            if (!string.IsNullOrEmpty(entry.AppleAppStoreId))
-                return entry.AppleAppStoreId;
-            return entry.EditorTestId;
         }
     }
 }

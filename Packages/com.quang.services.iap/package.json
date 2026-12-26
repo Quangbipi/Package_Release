@@ -1,6 +1,6 @@
 {
   "name": "com.quang.services.iap",
-  "version": "0.7.6",
+  "version": "0.8.0",
   "displayName": "Quang Services IAP",
   "description": "Purchase integrity pipeline with catalog, ledger, validator, and Unity Purchasing adapter.",
   "unity": "2022.3",
@@ -10,8 +10,8 @@
   "dependencies": {
     "com.quang.designpattern": "0.4.5",
     "com.quang.utilities": "0.2.2",
-    "com.quang.base": "0.26.0",
-    "com.quang.data": "0.12.6",
+    "com.quang.base": "0.29.0",
+    "com.quang.data": "0.13.0",
     "com.quang.persistence": "0.1.0",
     "com.unity.purchasing": "5.1.1"
   }

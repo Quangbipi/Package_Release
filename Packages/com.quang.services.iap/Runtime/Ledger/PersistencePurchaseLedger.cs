@@ -1,5 +1,7 @@
 using System;
+using Quang.Base;
 using Quang.Base.Persistence;
+using Quang.Data.Persistence;
 
 namespace Quang.IAP
 {
@@ -28,6 +30,25 @@ namespace Quang.IAP
         public SaveRecoveryState LoadRecovery { get; }
 
         public PurchaseLedgerState State => Clone(state);
+
+        /// <summary>
+        /// Loads the ledger from the game's default persistence (<c>Database.Service</c>), with the same codec and
+        /// protection as the GameData save. Registers the ledger definition on first use.
+        /// </summary>
+        public static PersistencePurchaseLedger LoadFromDatabase()
+        {
+            IPersistenceService persistence = Database.Service;
+            if (!persistence.TryGetDefinition(PurchaseLedgerDefinition.Key, out SaveDefinition<PurchaseLedgerState> definition))
+            {
+                if (!persistence.TryGetDefinition(PackageSaveDefinitions.GameDataKey, out SaveDefinition<GameData> gameData))
+                    throw new InvalidOperationException("GameData save definition is not registered; cannot derive the ledger codec.");
+
+                definition = PurchaseLedgerDefinition.Create(gameData.Codec, gameData.Protector);
+                persistence.Register(definition);
+            }
+
+            return Load(persistence, definition);
+        }
 
         public static PersistencePurchaseLedger Load(IPersistenceService persistence, SaveDefinition<PurchaseLedgerState> definition)
         {

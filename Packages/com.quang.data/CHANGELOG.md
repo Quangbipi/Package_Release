@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.13.0] - 2026-12-26
+### Added
+- Shop packs: `ShopPackCatalogSO` / `ShopPackCatalog` / `ShopPackDefinition` (product id, rewards as `ItemReward` (item id + quantity; currency is an item), fallback price, one-time flag, owned marker).
+- `ItemPackGrantHandler`: `IPurchaseGrantHandler` that adds a pack's rewards to `GameData` by item id, stores the transaction as a reward receipt (`AlreadyGranted` on redelivery), saves before returning and rolls back on save failure.
+- `ShopPrice.Resolve`: localized store price when known, else the pack's fallback price.
+
 ## [0.12.6] - 2026-09-27
 - Dependency alignment: com.quang.base 0.22.0 -> 0.23.0.
 

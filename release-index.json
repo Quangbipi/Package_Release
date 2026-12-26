@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-26T10:36:14Z",
+  "generatedAt": "2026-12-26T16:52:06Z",
   "packages": {
     "com.quang.audio": "0.2.0",
     "com.quang.autotest": "0.4.5",
-    "com.quang.base": "0.28.0",
+    "com.quang.base": "0.29.0",
     "com.quang.character": "0.2.8",
-    "com.quang.data": "0.12.6",
+    "com.quang.data": "0.13.0",
     "com.quang.designpattern": "0.4.5",
     "com.quang.framework": "0.2.0",
     "com.quang.liveops.dailygift": "0.4.9",
@@ -13,11 +13,11 @@
     "com.quang.persistence": "0.1.0",
     "com.quang.services.ads": "0.8.4",
     "com.quang.services.analytics": "0.5.2",
-    "com.quang.services.iap": "0.7.6",
+    "com.quang.services.iap": "0.8.0",
     "com.quang.sync": "0.1.0",
     "com.quang.sync.simulator": "0.1.0",
     "com.quang.tools": "0.11.0",
-    "com.quang.ui": "0.10.0",
+    "com.quang.ui": "0.11.0",
     "com.quang.utilities": "0.3.0"
   },
   "publicRoots": [
@@ -40,7 +40,7 @@
     "com.quang.ui",
     "com.quang.utilities"
   ],
-  "releaseTag": "release-2026.12.26.1",
+  "releaseTag": "release-2026.12.26.2",
   "schemaVersion": 1,
-  "sourceCommit": "3f727ec6cf0367b0c38b6d9ce598dc034798b3b8"
+  "sourceCommit": "6b2c078e394522a2524da10af542463c037e022e"
 }

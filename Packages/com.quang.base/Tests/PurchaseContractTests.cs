@@ -60,5 +60,26 @@ namespace Quang.Base.Tests
             Assert.That(success, Is.False);
             Assert.That(failure, Is.True);
         }
+
+        [Test]
+        public void LocatorPurchasing_RaisesChangedOnAssign()
+        {
+            IPurchaseIntegrityService previous = Locator.Purchasing;
+            int raised = 0;
+            void OnChanged() => raised++;
+            Locator.PurchasingChanged += OnChanged;
+            try
+            {
+                Locator.Purchasing = new UnsupportedPurchaseIntegrityService();
+                Locator.Purchasing = null;
+            }
+            finally
+            {
+                Locator.PurchasingChanged -= OnChanged;
+                Locator.Purchasing = previous;
+            }
+
+            Assert.That(raised, Is.EqualTo(2));
+        }
     }
 }

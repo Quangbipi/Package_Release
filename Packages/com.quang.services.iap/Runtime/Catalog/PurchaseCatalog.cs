@@ -84,6 +84,35 @@ namespace Quang.IAP
 
         public int Version { get; }
 
+        /// <summary>Every entry, enabled or not, in authoring order.</summary>
+        public IReadOnlyCollection<PurchaseCatalogEntry> Entries => entriesById.Values;
+
+        /// <summary>
+        /// Store product id of an entry for one store. Unknown store names fall back to the old order
+        /// (Google Play, then App Store, then Editor) so existing callers keep their behaviour.
+        /// </summary>
+        public static string StoreIdFor(PurchaseCatalogEntry entry, string storeName)
+        {
+            if (entry == null)
+                return null;
+
+            switch (storeName)
+            {
+                case PurchaseStoreNames.GooglePlay:
+                    return entry.GooglePlayId;
+                case PurchaseStoreNames.AppleAppStore:
+                    return entry.AppleAppStoreId;
+                case PurchaseStoreNames.Editor:
+                    return entry.EditorTestId;
+            }
+
+            if (!string.IsNullOrEmpty(entry.GooglePlayId))
+                return entry.GooglePlayId;
+            if (!string.IsNullOrEmpty(entry.AppleAppStoreId))
+                return entry.AppleAppStoreId;
+            return entry.EditorTestId;
+        }
+
         public bool TryGet(PurchaseProductId id, out PurchaseCatalogEntry entry)
         {
             if (entriesById.TryGetValue(id, out entry) && entry.Enabled)

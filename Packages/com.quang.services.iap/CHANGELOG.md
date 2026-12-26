@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.8.0] - 2026-12-26
+### Added
+- `UnityPurchaseStoreAdapter(controller, storeName, products)`: fetches products on connect (required by Unity Purchasing v5 to sell) and keeps their localized prices; `TryGetLocalizedPrice(storeId)`, `PricesChanged`. Not ready until products are fetched.
+- `PurchaseProductDefinitions.FromCatalog(catalog, storeName)`: Unity product list for one store.
+- `UnityPurchasePriceProvider`: `IPurchasePriceProvider` by logical product id.
+- `MainThreadPurchaseGrantHandler`: runs the game grant handler on the main thread.
+- `EditorPurchaseValidator` (Editor only): accepts fake-store purchases from the `Editor` store so shops can be tested in the Editor.
+- `PersistencePurchaseLedger.LoadFromDatabase()`: ledger on the default `Database.Service`, using the GameData save codec and protection.
+- `PurchaseCatalog.Entries`, `PurchaseCatalog.StoreIdFor(entry, storeName)`.
+- `PurchaseIntegrityService` constructor with `storeName`.
+### Fixed
+- With `storeName` given, purchases use that store's product id. Before, the Google Play id was always preferred, so an iOS purchase of an entry that also had a Google Play id asked the App Store for the wrong product.
+
 ## [0.7.6] - 2026-11-12
 - Packaging only: `AI~` is now included in releases (a global `*~` git ignore had dropped it from every published commit). No code changes.
 
