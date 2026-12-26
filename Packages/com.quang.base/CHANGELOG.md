@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.28.0] - 2026-12-26
+### Added
+- `LoadingScreen`: loading bar with optional percent label for the LoadStart scene. `Duration` (default 5 s) is the minimum time the screen stays up. Create one from `GameObject > UI > Quang Loading Screen`.
+- `SceneGameManager.LoadingSceneAsync(sceneName, minSeconds)`: preloads the scene and activates it once both the minimum time and the real load are done.
+### Changed
+- `LoadStart` uses the `LoadingScreen` in its scene when there is one. Scenes without one load immediately, as before.
+
 ## [0.27.0] - 2026-11-03
 ### Added
 - `SFX_TYPE.BLOCK_PLACE` (112) and `SFX_TYPE.LINE_CLEAR` (113) for block-puzzle games.

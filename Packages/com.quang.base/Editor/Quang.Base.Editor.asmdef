@@ -3,6 +3,7 @@
   "rootNamespace": "Quang.Base.Editor",
   "references": [
     "Quang.Base",
+    "Unity.TextMeshPro",
     "Sirenix.OdinInspector.Editor",
     "Sirenix.OdinInspector.Attributes",
     "Sirenix.Utilities.Editor",

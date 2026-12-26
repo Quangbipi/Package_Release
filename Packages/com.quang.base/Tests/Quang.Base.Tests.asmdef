@@ -2,6 +2,7 @@
   "name": "Quang.Base.Tests",
   "references": [
     "Quang.Base",
+    "Quang.DesignPattern",
     "UnityEngine.TestRunner",
     "UnityEditor.TestRunner"
   ],

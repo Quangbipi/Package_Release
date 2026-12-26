@@ -12,6 +12,10 @@
 
 Core runtime: Locator + service contracts (LocatorServices), init flow (InitManager/LoadStart), Stats, GameData, base app glue. Second assembly: Quang.Utilities.Input.
 
+## Loading Screen
+
+In the LoadStart scene, run `GameObject > UI > Quang Loading Screen`, then replace the background and bar sprites with the game's art. `LoadStart` finds the `LoadingScreen` and enters `GameScene` after `Duration` seconds (default 5), or later if the scene is not ready yet. The bar's pace follows `Curve`. Without a `LoadingScreen`, `LoadStart` loads `GameScene` immediately.
+
 ## ItemId Runtime Contract
 
 Item identity is `ItemId`: a serialized, namespaced value such as `base.gold` or `pet_vs_monster.gem`. Runtime save data and item service APIs use `ItemId`; the removed numeric item enum is no longer part of the contract.

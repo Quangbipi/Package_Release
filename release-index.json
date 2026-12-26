@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-16T17:57:28Z",
+  "generatedAt": "2026-12-26T10:36:14Z",
   "packages": {
     "com.quang.audio": "0.2.0",
     "com.quang.autotest": "0.4.5",
-    "com.quang.base": "0.27.0",
+    "com.quang.base": "0.28.0",
     "com.quang.character": "0.2.8",
     "com.quang.data": "0.12.6",
     "com.quang.designpattern": "0.4.5",
@@ -40,7 +40,7 @@
     "com.quang.ui",
     "com.quang.utilities"
   ],
-  "releaseTag": "release-2026.12.16.1",
+  "releaseTag": "release-2026.12.26.1",
   "schemaVersion": 1,
-  "sourceCommit": "99c9bee5c1f9cfaca57a39e72264e98782fbfcf1"
+  "sourceCommit": "3f727ec6cf0367b0c38b6d9ce598dc034798b3b8"
 }

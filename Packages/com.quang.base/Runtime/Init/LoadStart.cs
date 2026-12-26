@@ -15,7 +15,12 @@ namespace Quang.Base.Init
             // run, which shifts every following scene's index down by one. A hardcoded index 2
             // then points past the end of the list ("Scene with build index: 2 couldn't be
             // loaded") or at the wrong scene. Name lookup is immune to index shifts either way.
-            Quang.Base.SceneGameManager.Ins.LoadingSceneAsync("GameScene");
+            // With a LoadingScreen in the scene the bar runs for its Duration; without one, load at once.
+            LoadingScreen loadingScreen = FindObjectOfType<LoadingScreen>();
+            if (loadingScreen != null)
+                Quang.Base.SceneGameManager.Ins.LoadingSceneAsync("GameScene", loadingScreen.Duration);
+            else
+                Quang.Base.SceneGameManager.Ins.LoadingSceneAsync("GameScene");
         }
     }
 }
